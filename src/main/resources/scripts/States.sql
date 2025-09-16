@@ -1,0 +1,54 @@
+-- SQLINES LICENSE FOR EVALUATION USE ONLY
+CREATE TABLE IF NOT EXISTS public.states (
+id int NOT NULL,
+  name varchar(50) NOT NULL,
+  country_id int NOT NULL
+)    ;
+
+CREATE SEQUENCE states_seq RESTART WITH 36;
+
+--
+-- SQLINES DEMO *** table `states`
+--
+
+-- SQLINES LICENSE FOR EVALUATION USE ONLY
+INSERT INTO states (id, name, country_id) VALUES
+(1, 'ANDHRA PRADESH', 99),
+(2, 'ASSAM', 99),
+(3, 'ARUNACHAL PRADESH', 99),
+(4, 'BIHAR', 99),
+(5, 'GUJRAT', 99),
+(6, 'HARYANA', 99),
+(7, 'HIMACHAL PRADESH', 99),
+(8, 'JAMMU & KASHMIR', 99),
+(9, 'KARNATAKA', 99),
+(10, 'KERALA', 99),
+(11, 'MADHYA PRADESH', 99),
+(12, 'MAHARASHTRA', 99),
+(13, 'MANIPUR', 99),
+(14, 'MEGHALAYA', 99),
+(15, 'MIZORAM', 99),
+(16, 'NAGALAND', 99),
+(17, 'ORISSA', 99),
+(18, 'PUNJAB', 99),
+(19, 'RAJASTHAN', 99),
+(20, 'SIKKIM', 99),
+(21, 'TAMIL NADU', 99),
+(22, 'TRIPURA', 99),
+(23, 'UTTAR PRADESH', 99),
+(24, 'WEST BENGAL', 99),
+(25, 'DELHI', 99),
+(26, 'GOA', 99),
+(27, 'PONDICHERY', 99),
+(28, 'LAKSHDWEEP', 99),
+(29, 'DAMAN & DIU', 99),
+(30, 'DADRA & NAGAR', 99),
+(31, 'CHANDIGARH', 99),
+(32, 'ANDAMAN & NICOBAR', 99),
+(33, 'UTTARANCHAL', 99),
+(34, 'JHARKHAND', 99),
+(35, 'CHATTISGARH', 99);
+
+--
+-- SQLINES DEMO *** d tables
+--

@@ -1,0 +1,6 @@
+package com.nexdew.sum.healthcare.constants;
+
+public enum HealthCareErrorResponse {
+
+    DOCTOR_NOT_PRESENT_WITH_THIS_ID, NO_CITY_FOUND_FOR_GIVEN_ZIPCODE, DEPARTMENT_NOT_PRESENT_WITH_THIS_NAME, DEPARTMENT_NOT_PRESENT_WITH_THIS_ID
+}

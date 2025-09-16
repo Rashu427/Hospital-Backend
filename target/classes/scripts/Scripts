@@ -1,0 +1,216 @@
+CREATE TABLE master.modules (  
+module_id VARCHAR (40) NOT NULL,   
+NAME VARCHAR (20) NOT NULL,  
+description VARCHAR (20) NOT NULL,    
+status boolean,
+PRIMARY KEY (module_id)  
+);  
+ 
+
+CREATE TABLE master.features
+(
+    feature_id character varying(40) NOT NULL,
+    name character varying(80) NOT NULL,
+    description character varying(100),
+    status boolean,
+    module_id character varying(40) NOT NULL,
+    PRIMARY KEY (feature_id),
+    CONSTRAINT module_id_fkey FOREIGN KEY (module_id)
+        REFERENCES master.modules (module_id) 
+);
+
+CREATE TABLE master.permissions
+(
+    permission_id character varying(40) NOT NULL,
+    name character varying(80) NOT NULL,
+    description character varying(100),
+    status boolean,
+    PRIMARY KEY (permission_id)
+);
+
+CREATE TABLE organisation.organisation_details (  
+organisation_id VARCHAR (40) NOT NULL,   
+name VARCHAR (100) NOT NULL,  
+description VARCHAR (4096) NOT NULL,  
+owner_email character varying(256) NOT NULL,
+status boolean,
+PRIMARY KEY (organisation_id)  
+); 
+
+
+CREATE TABLE organisation.hospital (  
+hospital_id VARCHAR (40) NOT NULL,   
+NAME VARCHAR (100) NOT NULL,  
+description VARCHAR (1024) NOT NULL,    
+status boolean,
+organisation_id character varying(40) NOT NULL,
+PRIMARY KEY (hospital_id),
+CONSTRAINT hospital_id_fkey FOREIGN KEY (organisation_id)
+        REFERENCES organisation.organisation_details (organisation_id) 
+
+); 
+
+CREATE TABLE organisation.user_details (  
+user_id character varying  (100) NOT NULL,
+username character varying  (100)  NULL,   
+email character varying  (100) NOT NULL,   
+firstname character varying  (100)  NULL,   
+password character varying  (100)  NULL,   
+userType character varying (40)  NULL, 
+
+PRIMARY KEY (user_id)  
+);
+
+CREATE TABLE organisation.doctor_details (
+doctor_id character varying  (100) NOT NULL,
+name character varying  (100)  NULL,
+email character varying  (100) NOT NULL,
+spouse character varying  (100)  NULL,
+maritial_status character varying (40)  NULL,
+mobile_number character varying (10)  NULL,
+address character varying (40)  NULL,
+country character varying (40)  NULL,
+state character varying (40)  NULL,
+city character varying (100)  NULL,
+town character varying (100)  NULL,
+zipcode character varying (6)  NULL,
+Qualification character varying (240)  NULL,
+experience character varying (40)  NULL,
+department character varying (40)  NULL,
+date_Of_birth date  NULL,
+designation character varying (100)  NULL,
+fee_group character varying (100)  NULL,
+no_of_visit character varying (100)  NULL,
+free_visit_days character varying (100)  NULL
+opd_number character varying (100)  NULL,
+created_at date  NULL,
+updated_at date  NULL,
+
+PRIMARY KEY (doctor_id)
+);
+
+<<<<<<< Updated upstream
+
+=======
+CREATE TABLE  organisation.department_details (
+department_id VARCHAR (40) NOT NULL,
+name VARCHAR (100) NOT NULL,
+description VARCHAR (512)  NULL,
+created_at date  NULL,
+updated_at date  NULL,
+status boolean NULL,
+PRIMARY KEY (department_id)
+);
+>>>>>>> Stashed changes
+
+CREATE TABLE  organisation.entity_details (
+id VARCHAR (40) NOT NULL,
+name VARCHAR (100) NOT NULL,
+description VARCHAR (512)  NULL,
+entiry_type varchar(100) not null,
+entity_id character varying(40) NULL,
+created_at date  NULL,
+updated_at date  NULL,
+created_by varchar(40) null,
+updated_by varchar(40) null,
+
+PRIMARY KEY (id)
+);
+
+<<<<<<< Updated upstream
+CREATE TABLE master.control_unit (
+=======
+CREATE TABLE master.control_unit (  
+>>>>>>> Stashed changes
+control_unit_id character varying (100) NOT NULL,
+type character varying  (100)  NOT NULL,   
+value character varying  (100) NOT NULL,   
+description character varying  (100)  NOT NULL, 
+status boolean, 
+
+PRIMARY KEY (control_unit_id)  
+); 
+<<<<<<< Updated upstream
+
+CREATE TABLE IF NOT EXISTS organisation.category_details
+(
+    category_id character varying(40) COLLATE pg_catalog."default" NOT NULL,
+    description character varying(512) COLLATE pg_catalog."default",
+    created_at date,
+    updated_at date,
+    status boolean,
+    type character varying(100) COLLATE pg_catalog."default",
+    code character varying(100) COLLATE pg_catalog."default",
+    reg_charges character varying(100) COLLATE pg_catalog."default",
+    opd_discount_per character varying(100) COLLATE pg_catalog."default",
+    ipd_descount_per character varying(100) COLLATE pg_catalog."default",
+    pathalogy_discount_per character varying(100) COLLATE pg_catalog."default",
+    radio_logy_discount_per character varying(100) COLLATE pg_catalog."default",
+    discount_authority character varying(100) COLLATE pg_catalog."default",
+    discount character varying(100) COLLATE pg_catalog."default",
+    CONSTRAINT department_details_pkey PRIMARY KEY (category_id)
+)
+=======
+>>>>>>> Stashed changes
+
+
+
+CREATE TABLE IF NOT EXISTS organisation.tblregistrationopd
+(
+    uhid_no character varying(255) COLLATE pg_catalog."default" NOT NULL,
+    aadhar_card character varying(255) COLLATE pg_catalog."default",
+    address character varying(255) COLLATE pg_catalog."default",
+    age integer,
+    app_booking_mode character varying(255) COLLATE pg_catalog."default",
+    bank_cash character varying(255) COLLATE pg_catalog."default",
+    category_category_id character varying(255) COLLATE pg_catalog."default",
+    city character varying(255) COLLATE pg_catalog."default",
+    country character varying(255) COLLATE pg_catalog."default",
+    date_time_registration timestamp without time zone,
+    date_of_birth timestamp without time zone,
+    email character varying(255) COLLATE pg_catalog."default",
+    father_or_husband_name character varying(255) COLLATE pg_catalog."default",
+    gender character varying(255) COLLATE pg_catalog."default",
+    image character varying(255) COLLATE pg_catalog."default",
+    landmark character varying(255) COLLATE pg_catalog."default",
+    material_status boolean,
+    mobile_no character varying(255) COLLATE pg_catalog."default",
+    name character varying(255) COLLATE pg_catalog."default",
+    payment_refno character varying(255) COLLATE pg_catalog."default",
+    pin_code character varying(255) COLLATE pg_catalog."default",
+    pre_existing_disease character varying(255) COLLATE pg_catalog."default",
+    recived_amount character varying(255) COLLATE pg_catalog."default",
+    recipt_mode character varying(255) COLLATE pg_catalog."default",
+    registration_amount character varying(255) COLLATE pg_catalog."default",
+    status boolean,
+    state character varying(255) COLLATE pg_catalog."default",
+    weight double precision,
+    doctor_doctor_id character varying(255) COLLATE pg_catalog."default" NOT NULL,
+    organisation_organisation_id character varying(255) COLLATE pg_catalog."default",
+    hospital_hospital_id character varying(255) COLLATE pg_catalog."default",
+    created_by character varying COLLATE pg_catalog."default",
+    created_at timestamp without time zone,
+    updated_by character varying COLLATE pg_catalog."default",
+    update_at timestamp without time zone,
+    CONSTRAINT tblregistrationopd_pkey PRIMARY KEY (uhid_no),
+    CONSTRAINT category_category_id FOREIGN KEY (category_category_id)
+        REFERENCES organisation.category_details (category_id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+        NOT VALID,
+    CONSTRAINT doctor_id FOREIGN KEY (doctor_doctor_id)
+        REFERENCES organisation.doctor_details (doctor_id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+        NOT VALID,
+    CONSTRAINT hospital_hospital_id FOREIGN KEY (hospital_hospital_id)
+        REFERENCES organisation.hospital (hospital_id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+        NOT VALID,
+    CONSTRAINT organisation_organisation_id FOREIGN KEY (organisation_organisation_id)
+        REFERENCES organisation.organisation_details (organisation_id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+        NOT VALID
+)
